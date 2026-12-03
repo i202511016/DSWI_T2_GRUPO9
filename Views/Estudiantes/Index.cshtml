@@ -1,46 +1,59 @@
-﻿@model IEnumerable<DSWI_T2_GRUPO9.Models.Student>
+@model IEnumerable<DSWI_T2_GRUPO9.Models.Student>
 
 @{
-    ViewData["Title"] = "Estudiantes y Cursos";
+    ViewData["Title"] = "Estudiantes";
 }
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Estudiantes Registrados</h2>
-        <a asp-action="Create" class="btn btn-primary">Registrar Estudiante y Cursos</a>
+        <h1 class="h2">Estudiantes registrados</h1>
+        <a asp-action="Create" class="btn btn-primary">Registrar estudiante y cursos</a>
     </div>
 
-    @if (TempData["Success"] != null)
+    @if (TempData["Success"] is string successMessage)
     {
-        <div class="alert alert-success">@TempData["Success"]</div>
+        <div class="alert alert-success" role="status">@successMessage</div>
     }
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Fecha de Nacimiento</th>
-                <th>Correo Electrónico</th>
-                <th>Cursos Asignados</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.Id</td>
-                    <td>@item.Name</td>
-                    <td>@item.DateOfBirth.ToString("yyyy-MM-dd")</td>
-                    <td>@item.Email</td>
-                    <td>
-                        @foreach (var sc in item.StudentCourses)
-                        {
-                            <span class="badge bg-info text-dark me-1">@sc.Course.Name (@sc.Course.Credit cr.)</span>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Aún no hay estudiantes registrados.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Fecha de nacimiento</th>
+                        <th scope="col">Correo electrónico</th>
+                        <th scope="col">Cursos asignados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>@student.Id</td>
+                            <td>@student.Name</td>
+                            <td>@student.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                            <td>@student.Email</td>
+                            <td>
+                                @if (!student.StudentCourses.Any())
+                                {
+                                    <span class="text-muted">Sin cursos</span>
+                                }
+                                @foreach (var studentCourse in student.StudentCourses)
+                                {
+                                    <span class="badge bg-info text-dark me-1">@studentCourse.Course.Name (@studentCourse.Course.Credit cr.)</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

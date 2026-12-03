@@ -1,4 +1,4 @@
-﻿using DSWI_T2_GRUPO9.Models;
+using DSWI_T2_GRUPO9.Models;
 
 namespace DSWI_T2_GRUPO9.Services
 {
@@ -6,6 +6,6 @@ namespace DSWI_T2_GRUPO9.Services
     {
         Task<List<Course>> ObtenerCursosAsync();
         Task<List<Student>> ObtenerEstudiantesConCursosAsync();
-        Task RegistrarEstudianteAsync(RegistroEstudianteViewModel model);
+        Task<bool> RegistrarEstudianteAsync(RegistroEstudianteViewModel model);
     }
 }

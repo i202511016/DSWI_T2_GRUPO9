@@ -1,4 +1,4 @@
-﻿using DSWI_T2_GRUPO9.Models;
+using DSWI_T2_GRUPO9.Models;
 using DSWI_T2_GRUPO9.Repositories;
 
 namespace DSWI_T2_GRUPO9.Services
@@ -22,7 +22,7 @@ namespace DSWI_T2_GRUPO9.Services
             return _repository.ObtenerEstudiantesConCursosAsync();
         }
 
-        public async Task RegistrarEstudianteAsync(RegistroEstudianteViewModel model)
+        public async Task<bool> RegistrarEstudianteAsync(RegistroEstudianteViewModel model)
         {
             var student = new Student
             {
@@ -31,7 +31,7 @@ namespace DSWI_T2_GRUPO9.Services
                 Email = model.Email
             };
 
-            await _repository.RegistrarEstudianteConCursosAsync(student, model.SelectedCourseIds);
+            return await _repository.RegistrarEstudianteConCursosAsync(student, model.SelectedCourseIds);
         }
     }
 }

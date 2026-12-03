@@ -1,39 +1,43 @@
-﻿@model DSWI_T2_GRUPO9.Models.RegistroEstudianteViewModel
+@model DSWI_T2_GRUPO9.Models.RegistroEstudianteViewModel
 @{
-    ViewData["Title"] = "Registrar Estudiante";
-    var courses = ViewBag.Courses as List<DSWI_T2_GRUPO9.Models.Course> ?? new List<DSWI_T2_GRUPO9.Models.Course>();
+    ViewData["Title"] = "Registrar estudiante";
+    var courses = ViewBag.Courses as List<DSWI_T2_GRUPO9.Models.Course> ?? [];
 }
 
 <div class="container mt-4 col-md-8">
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">Registro de Estudiante y Asignación de Cursos</h4>
+            <h1 class="h4 mb-0">Registro de estudiante y asignación de cursos</h1>
         </div>
         <div class="card-body">
             <form asp-action="Create" method="post">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
                 <div class="mb-3">
-                    <label asp-for="Name" class="form-label">Nombre Completo</label>
-                    <input asp-for="Name" class="form-control" required />
+                    <label asp-for="Name" class="form-label">Nombre completo</label>
+                    <input asp-for="Name" class="form-control" autocomplete="name" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="DateOfBirth" class="form-label">Fecha de Nacimiento</label>
-                    <input asp-for="DateOfBirth" type="date" class="form-control" required />
+                    <label asp-for="DateOfBirth" class="form-label">Fecha de nacimiento</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
                     <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="Email" class="form-label">Correo Electrónico</label>
-                    <input asp-for="Email" type="email" class="form-control" required />
+                    <label asp-for="Email" class="form-label">Correo electrónico</label>
+                    <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Seleccione los Cursos:</label>
+                <fieldset class="mb-3">
+                    <legend class="form-label fw-bold">Selecciona uno o más cursos</legend>
                     <div class="border rounded p-3">
+                        @if (courses.Count == 0)
+                        {
+                            <p class="mb-0">No hay cursos disponibles. Agrega cursos a la tabla Courses antes de registrar estudiantes.</p>
+                        }
                         @foreach (var course in courses)
                         {
                             <div class="form-check">
@@ -44,17 +48,21 @@
                                        id="course_@course.Id"
                                 @(Model.SelectedCourseIds.Contains(course.Id) ? "checked" : "") />
                                 <label class="form-check-label" for="course_@course.Id">
-                                    @course.Name - @course.Credit créditos (@course.Description)
+                                    @course.Name, @course.Credit créditos@(string.IsNullOrWhiteSpace(course.Description) ? "" : $" ({course.Description})")
                                 </label>
                             </div>
                         }
                     </div>
                     <span asp-validation-for="SelectedCourseIds" class="text-danger"></span>
-                </div>
+                </fieldset>
 
-                <button type="submit" class="btn btn-success">Guardar con Transacción</button>
-                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success" disabled="@(courses.Count == 0)">Guardar estudiante</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
