@@ -3,15 +3,15 @@ using DSWI_T2_GRUPO9.Models;
 using DSWI_T2_GRUPO9.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace DSWI_T2_GRUPO9.Controllers;
+namespace DSWI_T2_GRUPO9.Controllers.Api;
 
-[Route("api/courses")]
 [ApiController]
-public class CoursesApiController : ControllerBase
+[Route("api/[controller]")]
+public class CoursesController : ControllerBase
 {
     private readonly ICourseService _courseService;
 
-    public CoursesApiController(ICourseService courseService)
+    public CoursesController(ICourseService courseService)
     {
         _courseService = courseService;
     }
