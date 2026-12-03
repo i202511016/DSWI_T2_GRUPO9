@@ -1,0 +1,11 @@
+﻿using DSWI_T2_GRUPO9.Models;
+
+namespace DSWI_T2_GRUPO9.Repositories
+{
+    public interface IEstudianteRepository
+    {
+        Task<List<Course>> ObtenerCursosAsync();
+        Task<List<Student>> ObtenerEstudiantesConCursosAsync();
+        Task RegistrarEstudianteConCursosAsync(Student student, List<int> courseIds);
+    }
+}

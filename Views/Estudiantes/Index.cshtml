@@ -1,0 +1,46 @@
+﻿@model IEnumerable<DSWI_T2_GRUPO9.Models.Student>
+
+@{
+    ViewData["Title"] = "Estudiantes y Cursos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Estudiantes Registrados</h2>
+        <a asp-action="Create" class="btn btn-primary">Registrar Estudiante y Cursos</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Correo Electrónico</th>
+                <th>Cursos Asignados</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Email</td>
+                    <td>
+                        @foreach (var sc in item.StudentCourses)
+                        {
+                            <span class="badge bg-info text-dark me-1">@sc.Course.Name (@sc.Course.Credit cr.)</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
