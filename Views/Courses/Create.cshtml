@@ -1,0 +1,259 @@
+﻿@model DSWI_T2_GRUPO9.Models.Course
+
+@{
+    ViewData["Title"] = "Registrar curso";
+}
+
+<style>
+    .course-form-heading {
+        margin-bottom: 25px;
+    }
+
+        .course-form-heading h1 {
+            color: #172b4d;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .course-form-heading p {
+            color: #7b8798;
+            margin: 0;
+        }
+
+    .course-form-card {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #dce4ed;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, .06);
+    }
+
+    .course-form-header {
+        padding: 22px 26px;
+        background: #eaf0f7;
+        border-bottom: 1px solid #d8e1eb;
+    }
+
+        .course-form-header h2 {
+            color: #183653;
+            font-size: 18px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .course-form-header p {
+            color: #65778d;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+    .course-form-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        color: #344b65;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #d7e0e9;
+        border-radius: 8px;
+        padding: 11px 13px;
+        color: #344b65;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            border-color: #718ba7;
+            box-shadow: 0 0 0 3px rgba(65, 99, 135, .10);
+        }
+
+    textarea.form-control {
+        min-height: 115px;
+        resize: vertical;
+    }
+
+    .form-text {
+        color: #8994a3;
+        font-size: 12px;
+    }
+
+    .field-validation-error {
+        display: block;
+        color: #b42318;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .validation-summary-errors {
+        color: #b42318;
+        background: #fff4f2;
+        border: 1px solid #f1d1cc;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+        margin-top: 10px;
+        border-top: 1px solid #edf1f5;
+    }
+
+    .btn-save {
+        background: #183653;
+        color: white;
+        border: 1px solid #183653;
+        border-radius: 7px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .btn-save:hover {
+            background: #294d70;
+            color: white;
+        }
+
+    .btn-cancel {
+        background: #ffffff;
+        color: #52677e;
+        border: 1px solid #d7e0e9;
+        border-radius: 7px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-cancel:hover {
+            background: #f1f4f8;
+            color: #183653;
+        }
+
+    @@media (max-width: 576px) {
+        .course-form-body {
+            padding: 20px;
+        }
+
+        .course-form-header {
+            padding: 19px 20px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="course-form-heading">
+        <h1 class="h2">Registrar curso</h1>
+        <p>Completa los datos para agregar un nuevo curso a la academia.</p>
+    </div>
+
+    <div class="course-form-card">
+
+        <div class="course-form-header">
+            <h2>Información del curso</h2>
+            <p>Ingresa los datos académicos correspondientes.</p>
+        </div>
+
+        <div class="course-form-body">
+
+            <form asp-controller="Courses"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary-errors">
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Name" class="form-label">
+                        Nombre del curso
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Ej. Desarrollo de software"
+                           maxlength="100" />
+
+                    <span asp-validation-for="Name"
+                          class="field-validation-error">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Credit" class="form-label">
+                        Cantidad de créditos
+                    </label>
+
+                    <input asp-for="Credit"
+                           type="number"
+                           class="form-control"
+                           min="1"
+                           max="100"
+                           placeholder="Ej. 4" />
+
+                    <span asp-validation-for="Credit"
+                          class="field-validation-error">
+                    </span>
+
+                    <div class="form-text">
+                        Ingresa una cantidad entre 1 y 100 créditos.
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              maxlength="255"
+                              placeholder="Describe brevemente el contenido del curso..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="field-validation-error">
+                    </span>
+
+                    <div class="form-text">
+                        Campo opcional. Máximo 255 caracteres.
+                    </div>
+                </div>
+
+                <div class="form-actions">
+
+                    <a asp-controller="Courses"
+                       asp-action="Index"
+                       class="btn-cancel">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-save">
+                        Registrar curso
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

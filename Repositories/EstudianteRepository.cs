@@ -1,3 +1,4 @@
+
 using DSWI_T2_GRUPO9.Data;
 using DSWI_T2_GRUPO9.Models;
 using Microsoft.EntityFrameworkCore;
@@ -27,13 +28,21 @@ public class EstudianteRepository : IEstudianteRepository
             .ToListAsync();
     }
 
+    public async Task<bool> ExisteCorreoAsync(string email)
+    {
+        return await _context.Students
+            .AnyAsync(student => student.Email == email);
+    }
+
     public async Task<bool> RegistrarEstudianteConCursosAsync(Student student, List<int> courseIds)
     {
         var uniqueCourseIds = courseIds.Distinct().ToList();
+
         if (uniqueCourseIds.Count == 0)
         {
             return false;
         }
+
         await using var transaction = await _context.Database.BeginTransactionAsync();
 
         try
@@ -55,10 +64,12 @@ public class EstudianteRepository : IEstudianteRepository
                 StudentId = student.Id,
                 CourseId = courseId
             });
+
             _context.StudentCourses.AddRange(studentCourses);
 
             await _context.SaveChangesAsync();
             await transaction.CommitAsync();
+
             return true;
         }
         catch

@@ -1,3 +1,4 @@
+
 using DSWI_T2_GRUPO9.Data;
 using DSWI_T2_GRUPO9.Repositories;
 using DSWI_T2_GRUPO9.Services;
@@ -36,9 +37,11 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+app.MapControllers();
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Estudiantes}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

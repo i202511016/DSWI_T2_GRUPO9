@@ -1,0 +1,402 @@
+﻿@model IEnumerable<DSWI_T2_GRUPO9.Models.Course>
+
+@{
+    ViewData["Title"] = "Cursos";
+    var cursos = Model.ToList();
+    var totalCursos = cursos.Count;
+}
+
+<style>
+    .courses-heading {
+        margin-bottom: 30px;
+    }
+
+        .courses-heading h1 {
+            color: #172b4d;
+            font-weight: 750;
+            margin-bottom: 7px;
+            letter-spacing: -.5px;
+        }
+
+        .courses-heading p {
+            color: #7b8798;
+            margin-bottom: 0;
+        }
+
+    .courses-summary {
+        background: #ffffff;
+        border: 1px solid #dce4ed;
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 26px;
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        box-shadow: 0 4px 15px rgba(23, 43, 77, .05);
+    }
+
+    .summary-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e8eef5;
+        color: #183653;
+        border-radius: 11px;
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    .summary-label {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 3px;
+    }
+
+    .summary-number {
+        color: #172b4d;
+        font-size: 28px;
+        font-weight: 750;
+        line-height: 1.2;
+    }
+
+    .courses-card {
+        background: #ffffff;
+        border: 1px solid #dce4ed;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, .07);
+    }
+
+    .courses-card-header {
+        padding: 23px 25px;
+        background: #eaf0f7;
+        border-bottom: 1px solid #d8e1eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+        .courses-card-header h2 {
+            color: #183653;
+            font-size: 18px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .courses-card-header p {
+            color: #65778d;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+    .btn-course {
+        background: #183653;
+        color: white;
+        border: 1px solid #183653;
+        border-radius: 7px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .2s ease;
+    }
+
+        .btn-course:hover {
+            background: #294d70;
+            border-color: #294d70;
+            color: white;
+        }
+
+    .courses-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .courses-table {
+        width: 100%;
+        min-width: 850px;
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+    }
+
+        .courses-table thead th {
+            background: #f1f4f8;
+            color: #405671;
+            font-size: 11px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .65px;
+            padding: 17px 15px;
+            border-bottom: 1px solid #dce4ed;
+            white-space: nowrap;
+        }
+
+        .courses-table tbody td {
+            padding: 19px 15px;
+            color: #526176;
+            font-size: 13px;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf1f5;
+            overflow-wrap: anywhere;
+        }
+
+        .courses-table tbody tr {
+            transition: background .2s ease;
+        }
+
+            .courses-table tbody tr:hover {
+                background: #f0f5fa;
+            }
+
+            .courses-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+        .courses-table th:nth-child(1),
+        .courses-table td:nth-child(1) {
+            width: 8%;
+        }
+
+        .courses-table th:nth-child(2),
+        .courses-table td:nth-child(2) {
+            width: 23%;
+        }
+
+        .courses-table th:nth-child(3),
+        .courses-table td:nth-child(3) {
+            width: 13%;
+        }
+
+        .courses-table th:nth-child(4),
+        .courses-table td:nth-child(4) {
+            width: 34%;
+        }
+
+        .courses-table th:nth-child(5),
+        .courses-table td:nth-child(5) {
+            width: 22%;
+        }
+
+    .course-id {
+        color: #8996a7 !important;
+        font-weight: 700;
+    }
+
+    .course-name {
+        color: #183653 !important;
+        font-weight: 700;
+    }
+
+    .credit-badge {
+        display: inline-block;
+        background: #e8eef5;
+        color: #294966;
+        border: 1px solid #d5e0eb;
+        border-radius: 7px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .course-description {
+        color: #718096 !important;
+        line-height: 1.6;
+    }
+
+    .course-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid #dce4ed;
+        color: #405a75;
+        background: #ffffff;
+        transition: all .2s ease;
+    }
+
+        .btn-action:hover {
+            background: #e8eef5;
+            border-color: #cbd8e5;
+            color: #183653;
+        }
+
+    .empty-state {
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf0f7;
+        border-radius: 50%;
+        color: #405a75;
+        font-size: 25px;
+    }
+
+    .empty-state h5 {
+        color: #233c59;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #8994a3;
+        font-size: 14px;
+    }
+
+    .success-message {
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        border: 1px solid #cfe5d5;
+        border-radius: 8px;
+        background: #f0f8f2;
+        color: #28633c;
+        font-size: 14px;
+    }
+
+    @@media (max-width: 576px) {
+        .courses-card-header {
+            padding: 18px;
+        }
+
+        .courses-summary {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="courses-heading">
+        <h1 class="h2">Gestión de cursos</h1>
+        <p>Administra los cursos y consulta sus características académicas.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="success-message">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-5 col-lg-4">
+            <div class="courses-summary">
+                <div class="summary-icon">C</div>
+                <div>
+                    <div class="summary-label">TOTAL DE CURSOS</div>
+                    <div class="summary-number">@totalCursos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="courses-card">
+
+        <div class="courses-card-header">
+            <div>
+                <h2>Listado de cursos</h2>
+                <p>Información académica de los cursos registrados</p>
+            </div>
+
+            <a asp-controller="Courses"
+               asp-action="Create"
+               class="btn-course">
+                + Nuevo curso
+            </a>
+        </div>
+
+        @if (!cursos.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-icon">C</div>
+                <h5>No hay cursos registrados</h5>
+                <p>Registra un curso para que aparezca en este listado.</p>
+            </div>
+        }
+        else
+        {
+            <div class="courses-table-wrapper">
+                <table class="table courses-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del curso</th>
+                            <th>Créditos</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var course in cursos)
+                        {
+                            <tr>
+                                <td class="course-id">
+                                    #@course.Id
+                                </td>
+
+                                <td class="course-name">
+                                    @course.Name
+                                </td>
+
+                                <td>
+                                    <span class="credit-badge">
+                                        @course.Credit créditos
+                                    </span>
+                                </td>
+
+                                <td class="course-description">
+                                    @(string.IsNullOrWhiteSpace(course.Description)
+                                        ? "Sin descripción"
+                                        : course.Description)
+                                </td>
+
+                                <td>
+                                    <div class="course-actions">
+                                        <a asp-controller="Courses"
+                                           asp-action="Details"
+                                           asp-route-id="@course.Id"
+                                           class="btn-action">
+                                            Ver
+                                        </a>
+
+                                        <a asp-controller="Courses"
+                                           asp-action="Edit"
+                                           asp-route-id="@course.Id"
+                                           class="btn-action">
+                                            Editar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+
+</div>

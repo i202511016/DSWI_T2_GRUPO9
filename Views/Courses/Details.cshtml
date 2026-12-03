@@ -1,0 +1,175 @@
+﻿@model DSWI_T2_GRUPO9.Models.Course
+
+@{
+    ViewData["Title"] = "Detalles del curso";
+}
+
+<style>
+    .details-heading h1 {
+        color: #172b4d;
+        font-weight: 750;
+    }
+
+    .details-heading p {
+        color: #7b8798;
+    }
+
+    .details-card {
+        max-width: 760px;
+        margin: 25px auto;
+        background: #ffffff;
+        border: 1px solid #dce4ed;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, .06);
+    }
+
+    .details-card-header {
+        padding: 22px 26px;
+        background: #eaf0f7;
+        border-bottom: 1px solid #d8e1eb;
+    }
+
+        .details-card-header h2 {
+            color: #183653;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .details-card-body {
+        padding: 28px;
+    }
+
+    .detail-item {
+        padding: 16px 0;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+    .detail-label {
+        display: block;
+        color: #7b8798;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin-bottom: 7px;
+    }
+
+    .detail-value {
+        color: #344b65;
+        font-size: 15px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .credit-badge {
+        display: inline-block;
+        background: #e8eef5;
+        color: #34516f;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .details-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+        margin-top: 15px;
+        border-top: 1px solid #edf1f5;
+    }
+
+    .btn-edit {
+        background: #183653;
+        color: #ffffff;
+        border: 1px solid #183653;
+        border-radius: 7px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-edit:hover {
+            background: #294d70;
+            color: #ffffff;
+        }
+
+    .btn-back {
+        background: #ffffff;
+        color: #52677e;
+        border: 1px solid #d7e0e9;
+        border-radius: 7px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            background: #f1f4f8;
+            color: #183653;
+        }
+</style>
+
+<div class="container">
+
+    <div class="details-heading">
+        <h1 class="h2">Detalles del curso</h1>
+        <p>Consulta la información académica del curso seleccionado.</p>
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-card-header">
+            <h2>Información del curso</h2>
+        </div>
+
+        <div class="details-card-body">
+
+            <div class="detail-item">
+                <span class="detail-label">Código del curso</span>
+                <div class="detail-value">#@Model.Id</div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Nombre del curso</span>
+                <div class="detail-value">@Model.Name</div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Créditos académicos</span>
+                <div>
+                    <span class="credit-badge">@Model.Credit créditos</span>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Descripción</span>
+                <div class="detail-value">
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "Sin descripción registrada."
+                        : Model.Description)
+                </div>
+            </div>
+
+            <div class="details-actions">
+                <a asp-action="Index" class="btn-back">Volver al listado</a>
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn-edit">
+                    Editar curso
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

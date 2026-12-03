@@ -1,53 +1,179 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - DSWI_T2_GRUPO9</title>
+
+    <title>@ViewData["Title"] - Academia</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DSWI_T2_GRUPO9.styles.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background: #f3f6fb;
+            color: #243247;
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-navbar {
+            background: linear-gradient(110deg, #142d4e, #1e4775);
+            padding: 14px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 22px;
+            font-weight: 750;
+            letter-spacing: .7px;
+        }
+
+        .main-navbar .nav-link {
+            color: #e5edf7 !important;
+            font-weight: 500;
+            padding: 9px 15px !important;
+            border-radius: 7px;
+            transition: background .2s ease;
+        }
+
+            .main-navbar .nav-link:hover {
+                background: rgba(255,255,255,.13);
+                color: white !important;
+            }
+
+        .navbar-toggler {
+            border-color: rgba(255,255,255,.5);
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        main {
+            flex: 1;
+            padding-top: 25px;
+            padding-bottom: 40px;
+        }
+
+        .footer {
+            background: #142d4e;
+            color: #d5dfeb !important;
+            padding: 18px 0;
+            margin-top: auto;
+            text-align: center;
+            border: none !important;
+        }
+
+            .footer strong {
+                color: white;
+            }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .btn {
+            border-radius: 7px;
+            font-weight: 500;
+        }
+
+        .table {
+            background: white;
+        }
+    </style>
 </head>
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Estudiantes" asp-action="Index">DSWI_T2_GRUPO9</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation"
-                        aria-expanded="false" aria-label="Alternar navegación">
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    ACADEMIA
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-expanded="false"
+                        aria-label="Alternar navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div id="mainNavigation" class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav ms-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Estudiantes" asp-action="Index">Estudiantes</a>
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Inicio
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Estudiantes" asp-action="Create">Registrar estudiante</a>
+                            <a class="nav-link"
+                               asp-controller="Estudiantes"
+                               asp-action="Index">
+                                Estudiantes
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="/swagger">API de cursos</a>
+                            <a class="nav-link"
+                               asp-controller="Estudiantes"
+                               asp-action="Create">
+                                Registrar estudiante
+                            </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Courses"
+                               asp-action="Index">
+                                Cursos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/swagger/index.html">
+                                API de cursos
+                            </a>
+                        </li>
+
                     </ul>
                 </div>
+
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
         <div class="container">
-            &copy; 2026 - DSWI_T2_GRUPO9
+            © 2026 <strong>ACADEMIA</strong> | Sistema de gestión académica
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

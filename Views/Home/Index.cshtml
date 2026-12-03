@@ -2,14 +2,206 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="container py-5">
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <div class="container-fluid py-3">
-            <h1 class="display-5 fw-bold">Gestión de estudiantes y cursos</h1>
-            <p class="col-md-8 fs-5">Registra estudiantes, asígnales cursos de forma segura y consulta los cursos disponibles mediante la API.</p>
-            <a class="btn btn-primary btn-lg" asp-controller="Estudiantes" asp-action="Index">Ver estudiantes</a>
-            <a class="btn btn-outline-primary btn-lg" asp-controller="Estudiantes" asp-action="Create">Registrar estudiante</a>
-            <a class="btn btn-outline-secondary btn-lg" href="/swagger">Abrir API de cursos</a>
+<style>
+    .home-hero {
+        background: linear-gradient(120deg, #142d4e, #245787);
+        border-radius: 16px;
+        padding: 55px 45px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(20, 45, 78, .14);
+        margin-bottom: 30px;
+    }
+
+        .home-hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .home-hero p {
+            color: #dce9f7;
+            font-size: 17px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+    .home-label {
+        display: inline-block;
+        background: rgba(255,255,255,.13);
+        color: #bfe8ff;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .home-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+        .home-actions .btn {
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+
+    .home-section-title {
+        color: #183653;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .home-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #e6edf5;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 14px rgba(25, 55, 90, .04);
+        transition: .2s;
+    }
+
+        .home-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(25, 55, 90, .09);
+        }
+
+        .home-card h3 {
+            color: #183653;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .home-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+        }
+
+        .home-card a {
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    .home-card-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #e7f3ff;
+        color: #17609c;
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    @@media (max-width: 576px) {
+        .home-hero {
+            padding: 35px 24px;
+        }
+
+            .home-hero h1 {
+                font-size: 29px;
+            }
+    }
+</style>
+
+<div class="container py-4">
+
+    <section class="home-hero">
+
+        <span class="home-label">SISTEMA DE GESTIÓN ACADÉMICA</span>
+
+        <h1>Bienvenido a ACADEMIA</h1>
+
+        <p>
+            Administra el registro de estudiantes y la asignación de cursos
+            desde una plataforma sencilla, organizada y segura.
+        </p>
+
+        <div class="home-actions">
+            <a class="btn btn-light"
+               asp-controller="Estudiantes"
+               asp-action="Index">
+                Ver estudiantes
+            </a>
+
+            <a class="btn btn-info text-dark"
+               asp-controller="Estudiantes"
+               asp-action="Create">
+                Registrar estudiante
+            </a>
+
+            <a class="btn btn-outline-light"
+               href="/swagger">
+                Consultar API
+            </a>
         </div>
+
+    </section>
+
+    <h2 class="h4 home-section-title">Accesos principales</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-card-icon">01</div>
+
+                <h3>Estudiantes</h3>
+
+                <p>
+                    Consulta los estudiantes registrados y revisa los cursos
+                    que tiene asignados cada uno.
+                </p>
+
+                <a asp-controller="Estudiantes" asp-action="Index">
+                    Ver listado →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-card-icon">02</div>
+
+                <h3>Registrar estudiante</h3>
+
+                <p>
+                    Registra nuevos estudiantes y selecciona uno o varios
+                    cursos para su inscripción.
+                </p>
+
+                <a asp-controller="Estudiantes" asp-action="Create">
+                    Crear registro →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-card-icon">03</div>
+
+                <h3>API de cursos</h3>
+
+                <p>
+                    Accede a la documentación de la API para consultar
+                    y administrar los cursos.
+                </p>
+
+                <a href="/swagger">
+                    Abrir documentación →
+                </a>
+            </div>
+        </div>
+
     </div>
+
 </div>

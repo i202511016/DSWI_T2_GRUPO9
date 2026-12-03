@@ -8,5 +8,6 @@ namespace DSWI_T2_GRUPO9.Services
         Task<Course?> ObtenerPorIdAsync(int id);
         Task<Course> CrearAsync(Course course);
         Task<bool> ActualizarAsync(Course course);
+
     }
 }

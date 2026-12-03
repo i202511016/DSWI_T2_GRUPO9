@@ -1,0 +1,168 @@
+﻿@model DSWI_T2_GRUPO9.Models.Course
+
+@{
+    ViewData["Title"] = "Editar curso";
+}
+
+<style>
+    .course-heading h1 {
+        color: #172b4d;
+        font-weight: 750;
+    }
+
+    .course-heading p {
+        color: #7b8798;
+    }
+
+    .course-card {
+        max-width: 760px;
+        margin: 25px auto;
+        background: #fff;
+        border: 1px solid #dce4ed;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, .06);
+    }
+
+    .course-card-header {
+        padding: 22px 26px;
+        background: #eaf0f7;
+        border-bottom: 1px solid #d8e1eb;
+    }
+
+        .course-card-header h2 {
+            color: #183653;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .course-card-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        color: #344b65;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .form-control {
+        border: 1px solid #d7e0e9;
+        border-radius: 8px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus {
+            border-color: #718ba7;
+            box-shadow: 0 0 0 3px rgba(65, 99, 135, .10);
+        }
+
+    textarea.form-control {
+        min-height: 115px;
+        resize: vertical;
+    }
+
+    .field-validation-error {
+        display: block;
+        color: #b42318;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #edf1f5;
+        padding-top: 22px;
+        margin-top: 20px;
+    }
+
+    .btn-save {
+        background: #183653;
+        color: white;
+        border: 1px solid #183653;
+        border-radius: 7px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+        .btn-save:hover {
+            background: #294d70;
+            color: white;
+        }
+
+    .btn-cancel {
+        background: white;
+        color: #52677e;
+        border: 1px solid #d7e0e9;
+        border-radius: 7px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-cancel:hover {
+            background: #f1f4f8;
+            color: #183653;
+        }
+</style>
+
+<div class="container">
+
+    <div class="course-heading">
+        <h1 class="h2">Editar curso</h1>
+        <p>Modifica la información académica del curso seleccionado.</p>
+    </div>
+
+    <div class="course-card">
+
+        <div class="course-card-header">
+            <h2>Información del curso</h2>
+        </div>
+
+        <div class="course-card-body">
+
+            <form asp-controller="Courses" asp-action="Edit" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+                    <label asp-for="Name" class="form-label">Nombre del curso</label>
+                    <input asp-for="Name" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Name" class="field-validation-error"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Credit" class="form-label">Cantidad de créditos</label>
+                    <input asp-for="Credit" type="number" min="1" max="100" class="form-control" />
+                    <span asp-validation-for="Credit" class="field-validation-error"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">Descripción</label>
+                    <textarea asp-for="Description" class="form-control" maxlength="255"></textarea>
+                    <span asp-validation-for="Description" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save">Guardar cambios</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

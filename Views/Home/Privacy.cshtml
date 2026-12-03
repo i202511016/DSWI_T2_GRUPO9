@@ -1,6 +1,94 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Privacidad";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .privacy-header {
+        background: linear-gradient(120deg, #142d4e, #245787);
+        color: white;
+        padding: 35px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+        .privacy-header h1 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .privacy-header p {
+            color: #dce9f7;
+            margin-bottom: 0;
+        }
+
+    .privacy-card {
+        background: white;
+        border: 1px solid #e6edf5;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 14px rgba(25, 55, 90, .04);
+    }
+
+        .privacy-card h2 {
+            color: #183653;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .privacy-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+</style>
+
+<div class="container py-4">
+
+    <section class="privacy-header">
+        <h1>Política de privacidad</h1>
+        <p>Información sobre el uso y tratamiento de los datos registrados en ACADEMIA.</p>
+    </section>
+
+    <div class="privacy-card">
+        <h2>1. Información registrada</h2>
+        <p>
+            El sistema almacena información de los estudiantes, como nombres,
+            fechas de nacimiento y correos electrónicos, así como los cursos
+            asociados a cada estudiante.
+        </p>
+    </div>
+
+    <div class="privacy-card">
+        <h2>2. Uso de la información</h2>
+        <p>
+            Los datos registrados se utilizan para gestionar la información
+            académica, consultar estudiantes y administrar sus asignaciones
+            de cursos.
+        </p>
+    </div>
+
+    <div class="privacy-card">
+        <h2>3. Protección de los datos</h2>
+        <p>
+            La información se almacena en una base de datos y debe ser
+            utilizada únicamente para las actividades correspondientes
+            a la gestión académica.
+        </p>
+    </div>
+
+    <div class="privacy-card">
+        <h2>4. Responsabilidad</h2>
+        <p>
+            Los usuarios del sistema deben registrar información correcta
+            y utilizar los datos únicamente para los fines académicos
+            correspondientes.
+        </p>
+    </div>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+        Volver al inicio
+    </a>
+
+</div>

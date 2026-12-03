@@ -1,3 +1,4 @@
+
 using DSWI_T2_GRUPO9.Models;
 using DSWI_T2_GRUPO9.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -34,6 +35,13 @@ public class EstudiantesController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(RegistroEstudianteViewModel model)
     {
+        if (model.DateOfBirth > DateOnly.FromDateTime(DateTime.Today))
+        {
+            ModelState.AddModelError(
+                nameof(model.DateOfBirth),
+                "La fecha de nacimiento no puede ser futura.");
+        }
+
         if (model.SelectedCourseIds.Count == 0)
         {
             ModelState.AddModelError(nameof(model.SelectedCourseIds), "Debe seleccionar al menos un curso.");
@@ -43,15 +51,25 @@ public class EstudiantesController : Controller
         {
             try
             {
-                var registrado = await _estudianteService.RegistrarEstudianteAsync(model);
-                if (!registrado)
+                var existeCorreo = await _estudianteService.ExisteCorreoAsync(model.Email);
+
+                if (existeCorreo)
                 {
-                    ModelState.AddModelError(nameof(model.SelectedCourseIds), "Uno o más cursos ya no están disponibles. Actualiza la página y vuelve a seleccionarlos.");
+                    ModelState.AddModelError(nameof(model.Email), "Este correo electrónico ya se encuentra registrado.");
                 }
                 else
                 {
-                    TempData["Success"] = "El estudiante y sus cursos se registraron correctamente.";
-                    return RedirectToAction(nameof(Index));
+                    var registrado = await _estudianteService.RegistrarEstudianteAsync(model);
+
+                    if (!registrado)
+                    {
+                        ModelState.AddModelError(nameof(model.SelectedCourseIds), "Uno o más cursos ya no están disponibles. Actualiza la página y vuelve a seleccionarlos.");
+                    }
+                    else
+                    {
+                        TempData["Success"] = "El estudiante y sus cursos se registraron correctamente.";
+                        return RedirectToAction(nameof(Index));
+                    }
                 }
             }
             catch (DbUpdateException ex)

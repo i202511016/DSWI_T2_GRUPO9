@@ -2,58 +2,266 @@
 
 @{
     ViewData["Title"] = "Estudiantes";
+    var totalEstudiantes = Model.Count();
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h2">Estudiantes registrados</h1>
-        <a asp-action="Create" class="btn btn-primary">Registrar estudiante y cursos</a>
+<style>
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+        .page-heading h1 {
+            color: #183653;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #718096;
+            margin-bottom: 0;
+        }
+
+    .summary-card {
+        background: white;
+        border: 1px solid #e6edf5;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 3px 12px rgba(25, 55, 90, .04);
+    }
+
+    .summary-label {
+        color: #718096;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .summary-number {
+        color: #183653;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .student-table-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e6edf5;
+        box-shadow: 0 3px 12px rgba(25, 55, 90, .04);
+        overflow: hidden;
+    }
+
+    .table-title {
+        padding: 18px 20px;
+        border-bottom: 1px solid #edf1f6;
+        color: #183653;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .student-table {
+        width: 100%;
+        min-width: 850px;
+        margin-bottom: 0;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+        .student-table thead th {
+            background: #edf3f9;
+            color: #183653;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 14px 16px;
+            white-space: nowrap;
+            border-bottom: 1px solid #dce5ef;
+            border-top: none;
+        }
+
+        .student-table tbody td {
+            padding: 15px 16px;
+            vertical-align: middle;
+            color: #35465a;
+            border-bottom: 1px solid #edf1f6;
+            overflow-wrap: anywhere;
+        }
+
+        .student-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-table tbody tr:hover {
+            background: #f7faff;
+        }
+
+        .student-table th:nth-child(1),
+        .student-table td:nth-child(1) {
+            width: 7%;
+        }
+
+        .student-table th:nth-child(2),
+        .student-table td:nth-child(2) {
+            width: 20%;
+        }
+
+        .student-table th:nth-child(3),
+        .student-table td:nth-child(3) {
+            width: 17%;
+        }
+
+        .student-table th:nth-child(4),
+        .student-table td:nth-child(4) {
+            width: 25%;
+        }
+
+        .student-table th:nth-child(5),
+        .student-table td:nth-child(5) {
+            width: 31%;
+        }
+
+    .student-id {
+        color: #718096 !important;
+        font-weight: 600;
+    }
+
+    .student-name {
+        color: #183653 !important;
+        font-weight: 600;
+    }
+
+    .course-tag {
+        display: inline-block;
+        background: #e7f3ff;
+        color: #17609c;
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 2px;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+        .empty-state h5 {
+            color: #183653;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: #718096;
+        }
+</style>
+
+<div class="container">
+
+    <div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="h2">Gestión de estudiantes</h1>
+            <p>Consulta los estudiantes registrados y sus cursos asignados.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary px-4 py-2">
+            + Registrar estudiante
+        </a>
     </div>
 
     @if (TempData["Success"] is string successMessage)
     {
-        <div class="alert alert-success" role="status">@successMessage</div>
-    }
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">Aún no hay estudiantes registrados.</div>
-    }
-    else
-    {
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped align-middle">
-                <thead class="table-dark">
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Fecha de nacimiento</th>
-                        <th scope="col">Correo electrónico</th>
-                        <th scope="col">Cursos asignados</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var student in Model)
-                    {
-                        <tr>
-                            <td>@student.Id</td>
-                            <td>@student.Name</td>
-                            <td>@student.DateOfBirth.ToString("yyyy-MM-dd")</td>
-                            <td>@student.Email</td>
-                            <td>
-                                @if (!student.StudentCourses.Any())
-                                {
-                                    <span class="text-muted">Sin cursos</span>
-                                }
-                                @foreach (var studentCourse in student.StudentCourses)
-                                {
-                                    <span class="badge bg-info text-dark me-1">@studentCourse.Course.Name (@studentCourse.Course.Credit cr.)</span>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        <div class="alert alert-success alert-dismissible fade show" role="status">
+            @successMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
         </div>
     }
+
+    <div class="row">
+        <div class="col-md-4 col-lg-3">
+            <div class="summary-card">
+                <div class="summary-label">Total de estudiantes</div>
+                <div class="summary-number">@totalEstudiantes</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-table-card">
+
+        <div class="table-title">
+            Listado de estudiantes
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <h5>No hay estudiantes registrados</h5>
+                <p>Comienza registrando un estudiante y asignándole sus cursos.</p>
+
+                <a asp-action="Create" class="btn btn-primary">
+                    Registrar primer estudiante
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table student-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Correo electrónico</th>
+                            <th>Cursos asignados</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var student in Model)
+                        {
+                            <tr>
+                                <td class="student-id">#@student.Id</td>
+
+                                <td class="student-name">
+                                    @student.Name
+                                </td>
+
+                                <td>
+                                    @student.DateOfBirth.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @student.Email
+                                </td>
+
+                                <td>
+                                    @if (!student.StudentCourses.Any())
+                                    {
+                                        <span class="text-muted">Sin cursos asignados</span>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var studentCourse in student.StudentCourses)
+                                        {
+                                            <span class="course-tag">
+                                                @studentCourse.Course.Name
+                                                (@studentCourse.Course.Credit cr.)
+                                            </span>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
 </div>

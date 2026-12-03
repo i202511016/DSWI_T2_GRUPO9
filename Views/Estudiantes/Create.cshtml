@@ -1,64 +1,303 @@
 @model DSWI_T2_GRUPO9.Models.RegistroEstudianteViewModel
+
 @{
     ViewData["Title"] = "Registrar estudiante";
     var courses = ViewBag.Courses as List<DSWI_T2_GRUPO9.Models.Course> ?? [];
 }
 
-<div class="container mt-4 col-md-8">
-    <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h1 class="h4 mb-0">Registro de estudiante y asignación de cursos</h1>
+<style>
+    .form-heading {
+        margin-bottom: 25px;
+    }
+
+        .form-heading h1 {
+            color: #183653;
+            font-weight: 700;
+        }
+
+        .form-heading p {
+            color: #718096;
+            margin-bottom: 0;
+        }
+
+    .registration-card {
+        background: white;
+        border: 1px solid #e6edf5;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(25, 55, 90, .06);
+    }
+
+    .registration-header {
+        background: #183653;
+        color: white;
+        padding: 20px 25px;
+    }
+
+        .registration-header h2 {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+    .registration-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        color: #35465a;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #dce4ed;
+        border-radius: 7px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus {
+            border-color: #397bb7;
+            box-shadow: 0 0 0 3px rgba(57, 123, 183, .12);
+        }
+
+    .section-label {
+        color: #183653;
+        font-weight: 700;
+        font-size: 17px;
+        margin-bottom: 14px;
+    }
+
+    .courses-box {
+        background: #f7faff;
+        border: 1px solid #e1eaf4;
+        border-radius: 10px;
+        padding: 16px;
+    }
+
+    .course-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        background: white;
+        border: 1px solid #e1e8f0;
+        border-radius: 9px;
+        padding: 15px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+    }
+
+        .course-option:last-child {
+            margin-bottom: 0;
+        }
+
+        .course-option:hover {
+            border-color: #397bb7;
+            background: #fafdff;
+        }
+
+        .course-option:has(.course-checkbox:checked) {
+            border-color: #397bb7;
+            background: #f0f7ff;
+        }
+
+    .course-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 0 0 19px;
+        width: 19px;
+        height: 19px;
+        margin: 2px 0 0;
+        border: 2px solid #aab9ca;
+        border-radius: 5px;
+        background: white;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .course-checkbox:checked {
+            background: #24649b;
+            border-color: #24649b;
+        }
+
+            .course-checkbox:checked::after {
+                content: "";
+                position: absolute;
+                left: 5px;
+                top: 1px;
+                width: 5px;
+                height: 10px;
+                border: solid white;
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+            }
+
+        .course-checkbox:focus-visible {
+            outline: 3px solid rgba(57, 123, 183, .25);
+            outline-offset: 2px;
+        }
+
+    .course-information {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+    }
+
+    .course-name {
+        color: #183653;
+        font-weight: 700;
+    }
+
+    .course-description {
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .course-credits {
+        color: #24649b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .form-actions {
+        border-top: 1px solid #edf1f6;
+        margin-top: 25px;
+        padding-top: 22px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 7px;
+    }
+
+    @@media (max-width: 576px) {
+        .registration-body {
+            padding: 20px;
+        }
+
+        .registration-header {
+            padding: 18px 20px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="form-heading">
+        <h1 class="h2">Registrar estudiante</h1>
+        <p>Completa los datos y selecciona los cursos que llevará el estudiante.</p>
+    </div>
+
+    <div class="registration-card">
+
+        <div class="registration-header">
+            <h2>Datos del estudiante y asignación de cursos</h2>
         </div>
-        <div class="card-body">
+
+        <div class="registration-body">
+
             <form asp-action="Create" method="post">
+
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <h3 class="section-label">Información personal</h3>
 
                 <div class="mb-3">
                     <label asp-for="Name" class="form-label">Nombre completo</label>
-                    <input asp-for="Name" class="form-control" autocomplete="name" />
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Ingrese el nombre completo"
+                           autocomplete="name" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="DateOfBirth" class="form-label">Fecha de nacimiento</label>
-                    <input asp-for="DateOfBirth" type="date" class="form-control" />
-                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label">Correo electrónico</label>
-                    <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
-                </div>
-
-                <fieldset class="mb-3">
-                    <legend class="form-label fw-bold">Selecciona uno o más cursos</legend>
-                    <div class="border rounded p-3">
-                        @if (courses.Count == 0)
-                        {
-                            <p class="mb-0">No hay cursos disponibles. Agrega cursos a la tabla Courses antes de registrar estudiantes.</p>
-                        }
-                        @foreach (var course in courses)
-                        {
-                            <div class="form-check">
-                                <input class="form-check-input"
-                                       type="checkbox"
-                                       name="SelectedCourseIds"
-                                       value="@course.Id"
-                                       id="course_@course.Id"
-                                @(Model.SelectedCourseIds.Contains(course.Id) ? "checked" : "") />
-                                <label class="form-check-label" for="course_@course.Id">
-                                    @course.Name, @course.Credit créditos@(string.IsNullOrWhiteSpace(course.Description) ? "" : $" ({course.Description})")
-                                </label>
-                            </div>
-                        }
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DateOfBirth" class="form-label">Fecha de nacimiento</label>
+                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                     </div>
-                    <span asp-validation-for="SelectedCourseIds" class="text-danger"></span>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label">Correo electrónico</label>
+                        <input asp-for="Email" type="email" class="form-control"
+                               placeholder="ejemplo@correo.com"
+                               autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <h3 class="section-label">Selección de cursos</h3>
+
+                <p class="text-muted small">
+                    Marca uno o varios cursos para asignarlos al estudiante.
+                </p>
+
+                <fieldset class="courses-box">
+
+                    @if (courses.Count == 0)
+                    {
+                        <p class="mb-0">
+                            No hay cursos disponibles. Agrega cursos a la tabla Courses antes de registrar estudiantes.
+                        </p>
+                    }
+
+                    @foreach (var course in courses)
+                    {
+                        <label class="course-option" for="course_@course.Id">
+
+                            <input class="course-checkbox"
+                                   type="checkbox"
+                                   name="SelectedCourseIds"
+                                   value="@course.Id"
+                                   id="course_@course.Id"
+                                   checked="@(Model.SelectedCourseIds.Contains(course.Id))" />
+
+                            <span class="course-information">
+
+                                <span class="course-name">
+                                    @course.Name
+                                </span>
+
+                                <span class="course-credits">
+                                    @course.Credit créditos
+                                </span>
+
+                                @if (!string.IsNullOrWhiteSpace(course.Description))
+                                {
+                                    <span class="course-description">
+                                        @course.Description
+                                    </span>
+                                }
+
+                            </span>
+
+                        </label>
+                    }
+
                 </fieldset>
 
-                <button type="submit" class="btn btn-success" disabled="@(courses.Count == 0)">Guardar estudiante</button>
-                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                <span asp-validation-for="SelectedCourseIds" class="text-danger"></span>
+
+                <div class="form-actions d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-success"
+                            disabled="@(courses.Count == 0)">
+                        Guardar estudiante
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
             </form>
+
         </div>
     </div>
 </div>

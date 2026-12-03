@@ -1,3 +1,4 @@
+
 using DSWI_T2_GRUPO9.Models;
 using DSWI_T2_GRUPO9.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +21,13 @@ public class CoursesApiController : ControllerBase
     public async Task<ActionResult<IEnumerable<CourseResponse>>> GetCourses()
     {
         var courses = await _courseService.ObtenerTodosAsync();
-        return Ok(courses.Select(ToResponse));
+
+        return Ok(courses.Select(course => new CourseResponse(
+            course.Id,
+            course.Name,
+            course.Credit,
+            course.Description
+        )));
     }
 
     [HttpGet("{id:int}")]
@@ -29,13 +36,24 @@ public class CoursesApiController : ControllerBase
     public async Task<ActionResult<CourseResponse>> GetCourse(int id)
     {
         var course = await _courseService.ObtenerPorIdAsync(id);
-        return course is null ? NotFound() : Ok(ToResponse(course));
+
+        if (course == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(new CourseResponse(
+            course.Id,
+            course.Name,
+            course.Credit,
+            course.Description
+        ));
     }
 
     [HttpPost]
     [ProducesResponseType(typeof(CourseResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<CourseResponse>> PostCourse([FromBody] CourseRequest request)
+    public async Task<ActionResult<CourseResponse>> PostCourse(CourseRequest request)
     {
         var course = new Course
         {
@@ -45,15 +63,22 @@ public class CoursesApiController : ControllerBase
         };
 
         var created = await _courseService.CrearAsync(course);
-        var response = ToResponse(created);
-        return CreatedAtAction(nameof(GetCourse), new { id = response.Id }, response);
+
+        var response = new CourseResponse(
+            created.Id,
+            created.Name,
+            created.Credit,
+            created.Description
+        );
+
+        return CreatedAtAction(nameof(GetCourse), new { id = created.Id }, response);
     }
 
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> PutCourse(int id, [FromBody] CourseRequest request)
+    public async Task<IActionResult> PutCourse(int id, CourseRequest request)
     {
         var course = new Course
         {
@@ -64,9 +89,12 @@ public class CoursesApiController : ControllerBase
         };
 
         var updated = await _courseService.ActualizarAsync(course);
-        return updated ? NoContent() : NotFound();
-    }
 
-    private static CourseResponse ToResponse(Course course) =>
-        new(course.Id, course.Name, course.Credit, course.Description);
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }
